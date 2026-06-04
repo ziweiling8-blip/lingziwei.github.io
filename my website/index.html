@@ -1,0 +1,935 @@
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌紫薇 · Zoe Ling · 用户运营</title>
+<meta name="description" content="凌紫薇（Zoe Ling）个人主页 · 用户运营 · 私域增长 · 上海">
+
+<!-- Materialize CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+<!-- Material Icons -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<!-- Noto Serif SC（宋体替代） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+<style>
+/* ═══ CSS Reset & Root ═══ */
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal:#4a9d8f;
+  --teal-dark:#3d8a7d;
+  --sidebar:220px;
+  --serif:'Noto Serif SC','SimSun',serif;
+  /* 四号≈18px，五号≈14px */
+  --f4:18px;
+  --f5:14px;
+  --dot-bg:#f6f7f9;
+  --dot-c:#d4d6de;
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:var(--serif);background:#fff;color:#111;overflow-x:hidden;}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);
+  background:#fff;
+  box-shadow:2px 0 10px rgba(0,0,0,0.09);
+  z-index:500;
+  display:flex;flex-direction:column;align-items:center;
+  padding:32px 0 24px;
+  overflow-y:auto;
+}
+
+/* Avatar circle */
+.sb-avatar{
+  width:110px;height:110px;border-radius:50%;
+  border:3px solid #ccc;
+  overflow:hidden;background:#e8eee8;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  font-family:var(--serif);font-size:32px;color:#888;
+}
+.sb-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+/* Nav */
+.sb-nav{width:100%;margin-top:18px;}
+.sb-nav a{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 28px;
+  color:#555;text-decoration:none;
+  font-family:var(--serif);font-size:15px;
+  transition:color 0.18s;
+  border-left:3px solid transparent;
+}
+.sb-nav a:hover,.sb-nav a.active{
+  color:var(--teal);
+  border-left-color:var(--teal);
+}
+.sb-nav a .material-icons{font-size:19px;}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);min-height:100vh;}
+
+/* ═══ SECTION HEADER BAR ═══ */
+.sec-bar{
+  background:var(--teal);
+  padding:26px 52px;
+}
+.sec-bar h2{
+  font-family:var(--serif);
+  font-size:var(--f4); /* 四号 */
+  font-weight:700;
+  color:#fff;
+  letter-spacing:0.08em;
+  margin:0;
+}
+
+/* ═══ DOT GRID AREA ═══ */
+.dot-area{
+  background-color:var(--dot-bg);
+  background-image:radial-gradient(var(--dot-c) 1.2px,transparent 1.2px);
+  background-size:22px 22px;
+  padding:48px 52px;
+  min-height:calc(100vh - 80px);
+  font-family:var(--serif);
+  font-size:var(--f5); /* 五号 */
+  color:#111;
+}
+
+/* ═══ HOME SECTION ═══ */
+#home{
+  min-height:100vh;
+  background:var(--teal);
+  display:flex;align-items:center;
+  padding:0 80px;
+}
+.home-inner{max-width:860px;}
+
+.home-greeting{
+  font-family:var(--serif);
+  font-size:22px;color:rgba(255,255,255,0.88);
+  margin-bottom:16px;letter-spacing:0.04em;
+}
+.home-title{
+  font-family:var(--serif);
+  font-size:clamp(46px,7vw,72px);
+  font-weight:700;color:#fff;
+  line-height:1.1;letter-spacing:-0.01em;
+  margin-bottom:22px;
+}
+.home-title-name{
+  display:inline;
+  background:rgba(0,0,0,0.18);
+  padding:0 6px;border-radius:3px;
+}
+.home-typed{
+  font-family:var(--serif);
+  font-size:22px;color:rgba(255,255,255,0.92);
+  margin-bottom:28px;min-height:32px;
+}
+.typed-cursor{color:rgba(255,255,255,0.9);}
+.home-desc{
+  font-family:var(--serif);
+  font-size:16px;color:rgba(255,255,255,0.82);
+  line-height:1.85;max-width:620px;margin-bottom:40px;
+}
+.home-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-home{
+  display:inline-block;
+  padding:12px 34px;
+  border:2px solid rgba(255,255,255,0.65);
+  color:#fff;background:transparent;
+  font-family:var(--serif);font-size:15px;
+  border-radius:2px;text-decoration:none;
+  cursor:pointer;transition:background 0.18s;
+}
+.btn-home:hover{background:rgba(255,255,255,0.14);color:#fff;}
+.btn-home-filled{background:rgba(0,0,0,0.15);}
+
+/* ═══ ABOUT ═══ */
+.about-text{
+  font-family:var(--serif);
+  font-size:var(--f4); /* 四号，如要求 */
+  color:#111;line-height:2;
+  max-width:860px;margin-bottom:32px;
+}
+.about-row{
+  display:flex;gap:12px;margin-bottom:11px;
+  font-size:var(--f5);color:#222;line-height:1.8;align-items:baseline;
+}
+.about-row strong{
+  font-weight:700;color:#111;
+  min-width:72px;flex-shrink:0;
+}
+
+/* ═══ EXPERIENCE CARD ═══ */
+.exp-card{
+  background:#fff;border-radius:3px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.10);
+  padding:28px 32px;margin-bottom:26px;
+}
+.exp-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;
+  border-bottom:1px solid #eee;
+  padding-bottom:14px;margin-bottom:16px;
+  flex-wrap:wrap;gap:8px;
+}
+.exp-left{}
+.exp-company{
+  font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--teal);margin-bottom:3px;
+}
+.exp-city{font-size:13px;color:#aaa;font-family:var(--serif);}
+.exp-role-r{font-family:var(--serif);font-size:15px;color:#444;}
+.exp-subh{
+  font-family:var(--serif);font-size:var(--f5);
+  font-weight:700;color:var(--teal);
+  margin:14px 0 7px;
+}
+.exp-ul{list-style:disc;padding-left:20px;margin-bottom:4px;}
+.exp-ul li{
+  font-family:var(--serif);font-size:var(--f5);
+  color:#222;line-height:1.9;margin-bottom:6px;
+}
+.exp-ul li strong{color:var(--teal);font-weight:700;}
+.exp-foot{
+  margin-top:16px;padding-top:12px;border-top:1px solid #f0f0f0;
+  font-family:var(--serif);font-size:13px;color:#aaa;
+}
+
+/* ═══ PROJECT CARDS (AI Tools) ═══ */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.proj-card{
+  background:#fff;border-radius:3px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.10);
+  overflow:hidden;
+}
+.proj-img{
+  height:170px;display:flex;
+  align-items:center;justify-content:center;
+  font-size:58px;
+}
+.proj-img-1{background:linear-gradient(135deg,#d8f0ea,#aaded4);}
+.proj-img-2{background:linear-gradient(135deg,#dce8ff,#b8caff);}
+.proj-body{padding:20px 24px 24px;}
+.proj-title{
+  font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--teal);margin-bottom:8px;
+}
+.proj-desc{
+  font-family:var(--serif);font-size:var(--f5);
+  color:#555;line-height:1.75;margin-bottom:18px;
+}
+.btn-proj{
+  padding:8px 22px;background:var(--teal);color:#fff;
+  border:none;border-radius:2px;
+  font-family:var(--serif);font-size:13px;font-weight:600;
+  cursor:pointer;transition:opacity 0.18s;
+}
+.btn-proj:hover{opacity:0.84;}
+
+/* ═══ SKILLS ═══ */
+.skill-section-card{
+  background:#fff;border-radius:3px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.10);
+  padding:28px 36px;margin-bottom:24px;
+}
+.skill-cat-title{
+  font-family:var(--serif);font-size:17px;font-weight:600;color:#333;
+  border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:28px;
+}
+.skill-icons-row{
+  display:flex;gap:36px;flex-wrap:wrap;
+  align-items:flex-start;
+}
+.skill-icon-item{
+  display:flex;flex-direction:column;
+  align-items:center;gap:10px;min-width:76px;
+}
+.skill-icon-box{
+  width:70px;height:70px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:12px;font-weight:700;
+  color:#fff;text-align:center;line-height:1.3;
+  user-select:none;
+}
+.skill-label{
+  font-family:var(--serif);font-size:13px;color:#555;text-align:center;
+}
+/* Brand colors */
+.ic-dy{background:#010101;}
+.ic-xhs{background:#FF2442;}
+.ic-jy{background:#1C1F23;}
+.ic-wb{background:#E6162D;}
+.ic-ins{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);}
+.ic-gpt{background:#10A37F;}
+.ic-claude{background:#CC785C;}
+.ic-office{background:#D83B01;}
+.ic-canva{background:#00C4CC;}
+.ic-jimeng{background:#6B4FF2;}
+
+/* ═══ EDUCATION ═══ */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.edu-card{
+  background:#fff;border-radius:3px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.10);
+  padding:26px 28px;
+}
+.edu-school{
+  font-family:var(--serif);font-size:17px;font-weight:700;
+  color:var(--teal);margin-bottom:3px;
+}
+.edu-location{font-family:var(--serif);font-size:13px;color:#aaa;margin-bottom:14px;}
+.edu-body{font-family:var(--serif);font-size:var(--f5);color:#222;line-height:1.85;}
+.edu-body strong{font-weight:700;}
+.edu-list{list-style:disc;padding-left:18px;margin-top:8px;}
+.edu-list li{font-family:var(--serif);font-size:var(--f5);color:#333;line-height:1.8;margin-bottom:4px;}
+
+/* ═══ CONTACT ═══ */
+.contact-list{display:flex;flex-direction:column;gap:36px;margin-top:12px;}
+.contact-item{display:flex;align-items:center;gap:28px;}
+.contact-circle{
+  width:60px;height:60px;border-radius:50%;
+  background:#607d8b;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.contact-circle .material-icons{color:#fff;font-size:26px;}
+.contact-val{
+  font-family:var(--serif);font-size:20px;color:#222;
+  text-decoration:none;
+}
+.contact-val:hover{color:var(--teal);}
+
+/* ═══ MODAL (AI Tools) ═══ */
+.modal-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.52);z-index:900;
+  align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex;}
+.modal-box{
+  background:#fff;border-radius:4px;
+  width:580px;max-width:92vw;
+  max-height:88vh;overflow-y:auto;
+  padding:36px 36px 28px;
+  position:relative;
+}
+.modal-x{
+  position:absolute;top:14px;right:18px;
+  background:none;border:none;cursor:pointer;
+  font-size:22px;color:#999;font-family:sans-serif;
+  line-height:1;
+}
+.modal-x:hover{color:#333;}
+.modal-h{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--teal);margin-bottom:8px;
+}
+.modal-d{font-family:var(--serif);font-size:13px;color:#666;margin-bottom:22px;line-height:1.7;}
+.field-g{margin-bottom:16px;}
+.field-lb{display:block;font-family:var(--serif);font-size:11px;color:#999;letter-spacing:0.08em;margin-bottom:6px;}
+.t-in{
+  width:100%;padding:9px 12px;
+  border:1.5px solid #ddd;border-radius:2px;
+  font-family:var(--serif);font-size:var(--f5);color:#222;
+  outline:none;transition:border-color 0.14s;
+}
+.t-in:focus{border-color:var(--teal);}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip-btn{
+  padding:6px 15px;border-radius:2px;
+  border:1.5px solid #ddd;
+  background:transparent;color:#666;
+  font-family:var(--serif);font-size:13px;
+  cursor:pointer;transition:all 0.14s;
+}
+.chip-btn.on{
+  border-color:var(--teal);
+  background:rgba(74,157,143,0.1);
+  color:var(--teal);font-weight:700;
+}
+.gen-btn{
+  width:100%;padding:12px;margin-top:18px;
+  background:var(--teal);color:#fff;
+  border:none;border-radius:2px;
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity 0.18s;
+}
+.gen-btn:hover:not(:disabled){opacity:0.86;}
+.gen-btn:disabled{background:#bbb;cursor:not-allowed;}
+.spin{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.3);
+  border-top-color:#fff;
+  animation:spin 0.7s linear infinite;
+  display:inline-block;
+}
+.tool-out{
+  margin-top:18px;padding:16px;
+  background:#f6f7f9;border:1.5px solid #e0e0e0;border-radius:3px;
+  font-family:var(--serif);font-size:var(--f5);color:#111;
+  line-height:1.9;white-space:pre-wrap;max-height:330px;overflow-y:auto;
+  animation:fadeIn 0.3s;
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:860px){
+  .sidebar{display:none;}
+  .main{margin-left:0;}
+  #home{padding:80px 28px;}
+  .dot-area{padding:32px 24px;}
+  .sec-bar{padding:20px 28px;}
+  .proj-grid,.edu-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ SIDEBAR ══════ -->
+<div class="sidebar">
+  <div class="sb-avatar">
+    <img src="assets/photo.jpg" alt="凌紫薇头像" class="avatar-img">
+  </div>
+  <nav class="sb-nav">
+    <a href="#home" class="">
+      <span class="material-icons">home</span>首页
+    </a>
+    <a href="#about" class="">
+      <span class="material-icons">person</span>关于
+    </a>
+    <a href="#experience" class="">
+      <span class="material-icons">trending_up</span>经验
+    </a>
+    <a href="#projects" class="">
+      <span class="material-icons">view_module</span>项目
+    </a>
+    <a href="#skills" class="">
+      <span class="material-icons">bar_chart</span>技能
+    </a>
+    <a href="#education" class="">
+      <span class="material-icons">school</span>教育
+    </a>
+    <a href="#contact" class="active">
+      <span class="material-icons">mail_outline</span>联系
+    </a>
+  </nav>
+</div>
+
+<!-- ══════ MAIN ══════ -->
+<main class="main">
+
+  <!-- ── 首页 HOME ── -->
+  <section id="home">
+    <div class="home-inner">
+      <p class="home-greeting">你好，</p>
+      <h1 class="home-title">
+        我是 <span class="home-title-name">凌紫薇&nbsp;Zoe</span>。
+      </h1>
+      <div class="home-typed">
+        <span id="typed-el">User Operation</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true">|</span>
+      </div>
+      <p class="home-desc">
+        用户运营专家，具备全链路实战经验。<br>
+        熟练操盘抖音/小红书/微信多平台内容矩阵，<br>
+        擅长私域增长与用户转化闭环搭建。
+      </p>
+      <div class="home-btns">
+        <a href="#about" class="btn-home btn-home-filled">了解更多</a>
+        <a href="#contact" class="btn-home">联系我</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 关于 ABOUT ── -->
+  <section id="about">
+    <div class="sec-bar"><h2>关于</h2></div>
+    <div class="dot-area">
+      <p class="about-text">
+        研究生毕业于英国约克大学工商管理专业，有2年工作经验，具备「内容获客 → 私域承接 → 用户分层 → 转化留存」全链路运营实战经验。熟练操盘抖音/小红书/微信多平台矩阵，管理65万粉丝量级IP账号矩阵；主导搭建私域用户体系，3个月成功带动90万业绩；英语可作工作语言（雅思6.5），具备国际品牌客户服务背景；学习能力快，能快速迁移相关工作经验。
+      </p>
+      <div class="about-row"><strong>用户运营：</strong><span>私域SOP搭建 · RFM用户分层 · 生命周期运营 · 留存策略 · 漏斗分析</span></div>
+      <div class="about-row"><strong>内容运营：</strong><span>爆款选题方法论 · 多平台内容矩阵 · 短视频全流程制作 · KOL合作管理（20+）</span></div>
+      <div class="about-row"><strong>数据分析：</strong><span>A/B测试 · 活动ROI复盘 · NPS/CSAT · 竞品分析 · 留存曲线分析</span></div>
+      <div class="about-row"><strong>AI工具：</strong><span>ChatGPT · Claude · 即梦AI · Canva · 剪映AI</span></div>
+      <div class="about-row"><strong>语言能力：</strong><span>中文（母语） · 英语（雅思6.5 / PTE 73 / 多邻国130）</span></div>
+    </div>
+  </section>
+
+  <!-- ── 经验 EXPERIENCE ── -->
+  <section id="experience">
+    <div class="sec-bar"><h2>经验</h2></div>
+    <div class="dot-area">
+
+      <!-- 1 -->
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-left">
+            <div class="exp-company">上海新视界眼科医院</div>
+            <div class="exp-city">上海</div>
+          </div>
+          <div class="exp-role-r">运营助理</div>
+        </div>
+        <p style="font-size:var(--f5);color:#444;margin-bottom:10px;line-height:1.8;">
+          负责以内容驱动用户增长，构建从公域流量获取到私域用户转化的完整运营链路。
+        </p>
+
+        <div class="exp-subh">【用户获取 · 内容矩阵运营】</div>
+        <ul class="exp-ul">
+          <li>接管4个医生抖音+小红书账号，头部账号粉丝量达40万+，矩阵累计粉丝量约65万</li>
+          <li>建立内容选题日历（周更频次），设计「科普钩子→场景共鸣→行动号召」三段式内容结构，提升完播率与互动率</li>
+          <li>抖音端爆款视频最高播放量超20万，日常平均播放量约1万；小红书端笔记点赞收藏率均高于同类账号</li>
+        </ul>
+
+        <div class="exp-subh">【用户承接 · 私域体系搭建】</div>
+        <ul class="exp-ul">
+          <li>搭建3条私域用户链路：公域粉丝群（抖音800人）→ 意向用户群（微信300人）→ 直播预热群（200人）</li>
+          <li>针对预热群设计「预热期-爆发期-沉淀期」三阶段SOP，包含限时福利推送、倒计时提醒、专属优惠码等触达策略</li>
+        </ul>
+
+        <div class="exp-subh">【用户转化 · 直播运营】</div>
+        <ul class="exp-ul">
+          <li>参与直播全链路运营：设计话术脚本（开场钩子/产品讲解/成交逼单）、执行实时互动引导、下播后48小时内对未成交用户二次触达</li>
+          <li><strong>3个月内累计带动线上预约就诊业绩约90万元</strong>（以私信预约+到院核销口径统计）</li>
+        </ul>
+
+        <div class="exp-subh">【用户体验 · 口碑运营】</div>
+        <ul class="exp-ul">
+          <li>参与院内就诊全流程触点梳理及改造落地，<strong>大众点评评分由4.5分提升至4.7分，客诉量环比下降约10%</strong></li>
+          <li>手术室停诊期间重新规划流量分配策略，推动视光/干眼等科室营收同比增长约5%</li>
+        </ul>
+
+        <div class="exp-foot">2025年6月 至 2026年4月 &nbsp;|&nbsp; 上海</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-left">
+            <div class="exp-company">VO2 Asia Pacific</div>
+            <div class="exp-city">上海</div>
+          </div>
+          <div class="exp-role-r">客户执行（实习）</div>
+        </div>
+        <p style="font-size:var(--f5);color:#444;margin-bottom:10px;line-height:1.8;">
+          服务3+快消国际品牌，负责品牌内容策划、社媒运营及KOL资源管理。
+        </p>
+        <ul class="exp-ul">
+          <li>独立规划小红书/公众号/微博多平台内容矩阵，制定差异化内容策略；<strong>单篇内容最高阅读量突破10万</strong></li>
+          <li>建立KOL分级管理数据库（头/腰/尾部），完成<strong>20+</strong>博主合作落地，覆盖不同量级</li>
+          <li>协助输出整合营销方案2份、行业趋势报告1份，独立撰写新闻稿及品牌月报</li>
+          <li>全英文环境下独立对接海外客户，处理<strong>50+</strong>份合同审核与报销结算</li>
+        </ul>
+        <div class="exp-foot">2025年1月 至 2025年4月 &nbsp;|&nbsp; 上海</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-left">
+            <div class="exp-company">朗知传媒</div>
+            <div class="exp-city">上海</div>
+          </div>
+          <div class="exp-role-r">品牌策划（实习）</div>
+        </div>
+        <p style="font-size:var(--f5);color:#444;margin-bottom:10px;line-height:1.8;">
+          服务车企、3C品牌，参与整合营销策划与线下活动执行。
+        </p>
+        <ul class="exp-ul">
+          <li>深度调研车企及3C品牌竞品，独立输出竞品分析报告2份，提炼差异化定位与内容策略建议</li>
+          <li>主导2个创意提案方向被客户采纳，参与上市发布会、智驾挑战赛、品牌直播活动的策划与执行</li>
+          <li>熟悉广告公司全流程：报价 → 提案 → 合同 → 执行 → 结算，独立完成商务文件管理</li>
+        </ul>
+        <div class="exp-foot">2024年9月 至 2025年1月 &nbsp;|&nbsp; 上海</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 项目 PROJECTS (AI Tools) ── -->
+  <section id="projects">
+    <div class="sec-bar"><h2>项目</h2></div>
+    <div class="dot-area">
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <div class="proj-img proj-img-1">💡</div>
+          <div class="proj-body">
+            <div class="proj-title">爆款选题生成器</div>
+            <p class="proj-desc">输入账号领域与目标受众，AI一键生成5个高潜力爆款选题，含标题、核心角度与开头钩子句。由 Claude AI 驱动。</p>
+            <button class="btn-proj" onclick="openM('m1')">打开工具 ↗</button>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-img proj-img-2">📋</div>
+          <div class="proj-body">
+            <div class="proj-title">运营方案生成器</div>
+            <p class="proj-desc">输入活动目标与基本信息，AI一键生成完整运营策划草案，包含三阶段执行时间线与核心KPI指标。由 Claude AI 驱动。</p>
+            <button class="btn-proj" onclick="openM('m2')">打开工具 ↗</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 技能 SKILLS ── -->
+  <section id="skills">
+    <div class="sec-bar"><h2>技能</h2></div>
+    <div class="dot-area">
+
+      <div class="skill-section-card">
+        <div class="skill-cat-title">社媒平台</div>
+        <div class="skill-icons-row">
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-dy">抖音</div>
+            <span class="skill-label">抖音</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-xhs">小红书</div>
+            <span class="skill-label">小红书</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-jy">剪映</div>
+            <span class="skill-label">剪映</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-wb">微博</div>
+            <span class="skill-label">微博</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-ins">INS</div>
+            <span class="skill-label">Instagram</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-section-card">
+        <div class="skill-cat-title">AI 与效率工具</div>
+        <div class="skill-icons-row">
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-gpt">Chat​GPT</div>
+            <span class="skill-label">ChatGPT</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-claude">Claude</div>
+            <span class="skill-label">Claude</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-office">Office</div>
+            <span class="skill-label">Office</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-canva">Canva</div>
+            <span class="skill-label">Canva</span>
+          </div>
+          <div class="skill-icon-item">
+            <div class="skill-icon-box ic-jimeng">即梦</div>
+            <span class="skill-label">即梦 AI</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 教育 EDUCATION ── -->
+  <section id="education">
+    <div class="sec-bar"><h2>教育</h2></div>
+    <div class="dot-area">
+      <div class="edu-grid">
+
+        <div class="edu-card">
+          <div class="edu-school">约克大学</div>
+          <div class="edu-location">英国 约克</div>
+          <div class="edu-body">
+            <strong>学位：</strong>工商管理 硕士<br>
+            <strong>专业排名：</strong>前15%<br>
+            <strong>时间：</strong>2023年9月 — 2025年1月<br><br>
+            <strong>相关课程：</strong>
+            <ul class="edu-list">
+              <li>市场营销与用户行为分析</li>
+              <li>定性与定量研究方法</li>
+              <li>产业合作项目（用户增长研究）</li>
+              <li>领导力与商业管理</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-school">中国传媒大学</div>
+          <div class="edu-location">北京</div>
+          <div class="edu-body">
+            <strong>学位：</strong>媒体与传播 国际预科硕士<br>
+            <strong>专业排名：</strong>前5% <strong>班长</strong><br>
+            <strong>时间：</strong>2022年9月 — 2023年6月<br><br>
+            <strong>相关课程：</strong>
+            <ul class="edu-list">
+              <li>媒体逻辑与传播规律</li>
+              <li>短视频内容创作（结课97分）</li>
+              <li>新媒体运营实践</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="edu-card" style="grid-column:1/-1;max-width:480px;">
+          <div class="edu-school">信阳学院</div>
+          <div class="edu-location">河南 信阳</div>
+          <div class="edu-body">
+            <strong>学位：</strong>汉语言文学 本科<br>
+            <strong>时间：</strong>2017年9月 — 2021年6月<br>
+            <strong>荣誉：</strong>校学生会宣传部长<br><br>
+            <strong>主要经历：</strong>
+            <ul class="edu-list">
+              <li>主导千人级大型活动3场</li>
+              <li>协调校内外媒体资源，公众号运营</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 联系 CONTACT ── -->
+  <section id="contact">
+    <div class="sec-bar"><h2>联系方式</h2></div>
+    <div class="dot-area">
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <div class="contact-circle">
+            <span class="material-icons">phone</span>
+          </div>
+          <a class="contact-val" href="tel:+8618354348167">+86 183-5434-8167</a>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-circle">
+            <span class="material-icons">email</span>
+          </div>
+          <a class="contact-val" href="mailto:18354348167@163.com">18354348167@163.com</a>
+        </div>
+
+        
+
+        
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════ MODAL 1 ══════ -->
+<div class="modal-bg" id="m1">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeM('m1')">×</button>
+    <div class="modal-h">💡 爆款选题生成器</div>
+    <p class="modal-d">输入账号领域与目标受众，AI为你生成5个高潜力爆款选题，含标题、核心角度与开头钩子。</p>
+    <div class="field-g">
+      <label class="field-lb">平台</label>
+      <div class="chips" id="c1">
+        <button class="chip-btn on" onclick="setChip('c1','小红书',this)">小红书</button>
+        <button class="chip-btn" onclick="setChip('c1','抖音',this)">抖音</button>
+      </div>
+    </div>
+    <div class="field-g">
+      <label class="field-lb">账号领域 *</label>
+      <input class="t-in" id="f1a" placeholder="例：眼科医生IP、职场干货、美妆护肤…">
+    </div>
+    <div class="field-g">
+      <label class="field-lb">目标受众</label>
+      <input class="t-in" id="f1b" placeholder="例：25-35岁白领女性、Z世代大学生…">
+    </div>
+    <button class="gen-btn" id="b1" onclick="gen1()">✦ 生成爆款选题</button>
+    <div id="r1" style="display:none" class="tool-out"></div>
+  </div>
+</div>
+
+<!-- ══════ MODAL 2 ══════ -->
+<div class="modal-bg" id="m2">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeM('m2')">×</button>
+    <div class="modal-h">📋 运营方案生成器</div>
+    <p class="modal-d">输入活动目标与背景，AI为你生成完整运营策划草案，包含时间线与核心KPI。</p>
+    <div class="field-g">
+      <label class="field-lb">活动目标 *</label>
+      <input class="t-in" id="f2a" placeholder="例：新账号冷启动涨粉1000、直播首播破百单…">
+    </div>
+    <div class="field-g">
+      <label class="field-lb">主要平台</label>
+      <div class="chips" id="c2">
+        <button class="chip-btn on" onclick="setChip('c2','小红书',this)">小红书</button>
+        <button class="chip-btn" onclick="setChip('c2','抖音',this)">抖音</button>
+        <button class="chip-btn" onclick="setChip('c2','微信',this)">微信</button>
+        <button class="chip-btn" onclick="setChip('c2','微博',this)">微博</button>
+      </div>
+    </div>
+    <div class="field-g">
+      <label class="field-lb">目标用户</label>
+      <input class="t-in" id="f2b" placeholder="例：18-30岁女性、有近视困扰的大学生…">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field-g">
+        <label class="field-lb">预算范围</label>
+        <input class="t-in" id="f2c" placeholder="例：5000元以内">
+      </div>
+      <div class="field-g">
+        <label class="field-lb">活动周期</label>
+        <input class="t-in" id="f2d" placeholder="例：2周">
+      </div>
+    </div>
+    <button class="gen-btn" id="b2" onclick="gen2()">✦ 生成运营方案</button>
+    <div id="r2" style="display:none" class="tool-out"></div>
+  </div>
+</div>
+
+<!-- ══════ SCRIPTS ══════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.16/typed.umd.js"></script>
+<script>
+
+// ── Typed.js ──
+new Typed('#typed-el', {
+  strings: [
+    '用户运营^1400',
+    '私域增长^1400',
+    '内容矩阵运营^1400',
+    'User Operation^1400',
+  ],
+  typeSpeed: 58, backSpeed: 32, loop: true, showCursor: true,
+});
+
+// ── Nav scrollspy ──
+const SEC_IDS = ['home','about','experience','projects','skills','education','contact'];
+const navLinks = document.querySelectorAll('.sb-nav a');
+
+window.addEventListener('scroll', () => {
+  let cur = SEC_IDS[0];
+  SEC_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY + 160 >= el.offsetTop) cur = id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+
+navLinks.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById(a.getAttribute('href').slice(1))
+    ?.scrollIntoView({ behavior: 'smooth' });
+}));
+
+// ── Modal ──
+function openM(id) { document.getElementById(id).classList.add('open'); }
+function closeM(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m =>
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); })
+);
+
+// ── Chip ──
+const chipVal = { c1: '小红书', c2: '小红书' };
+function setChip(group, val, el) {
+  chipVal[group] = val;
+  document.querySelectorAll('#' + group + ' .chip-btn').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── Claude API ──
+async function callAI(prompt) {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1200,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.content?.map(b => b.text || '').join('') || '';
+}
+
+// ── Tool 1 ──
+async function gen1() {
+  const field = document.getElementById('f1a').value.trim();
+  if (!field) { document.getElementById('f1a').focus(); return; }
+  const btn = document.getElementById('b1'), res = document.getElementById('r1');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>&nbsp;生成中，请稍候…';
+  res.style.display = 'none';
+  try {
+    const txt = await callAI(
+      `你是顶级${chipVal.c1}内容运营专家。请为以下账号生成5个高潜力爆款选题：\n\n` +
+      `平台：${chipVal.c1}\n账号领域：${field}\n目标受众：${document.getElementById('f1b').value || '通用大众'}\n\n` +
+      `每个选题格式：\n【选题X】标题\n核心角度：一句话\n开头钩子：前2-3句\n\n直接输出，不需要废话。`
+    );
+    res.textContent = txt;
+  } catch (e) {
+    res.textContent =
+      '提示：AI工具部署到服务器后即可完整使用。\n\n' +
+      '本地直接打开HTML时，浏览器安全策略会阻止API请求（CORS限制）。\n' +
+      '按照 README 部署到 GitHub Pages 后，配合 Cloudflare Workers 代理即可正常使用。';
+  }
+  res.style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = '✦ 生成爆款选题';
+}
+
+// ── Tool 2 ──
+async function gen2() {
+  const goal = document.getElementById('f2a').value.trim();
+  if (!goal) { document.getElementById('f2a').focus(); return; }
+  const btn = document.getElementById('b2'), res = document.getElementById('r2');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>&nbsp;生成中，请稍候…';
+  res.style.display = 'none';
+  try {
+    const txt = await callAI(
+      `你是资深互联网运营策划，请生成一份活动运营方案草案：\n\n` +
+      `活动目标：${goal}\n主要平台：${chipVal.c2}\n` +
+      `目标用户：${document.getElementById('f2b').value || '未指定'}\n` +
+      `预算范围：${document.getElementById('f2c').value || '未指定'}\n` +
+      `活动周期：${document.getElementById('f2d').value || '未指定'}\n\n` +
+      `请输出：\n1. 活动主题与核心概念\n2. 用户路径（曝光→转化）\n` +
+      `3. 执行时间线（分3阶段）\n4. 核心KPI指标\n5. 注意事项\n\n格式清晰，可直接使用。`
+    );
+    res.textContent = txt;
+  } catch (e) {
+    res.textContent =
+      '提示：AI工具部署到服务器后即可完整使用。\n\n' +
+      '本地直接打开HTML时，浏览器安全策略会阻止API请求（CORS限制）。\n' +
+      '按照 README 部署到 GitHub Pages 后，配合 Cloudflare Workers 代理即可正常使用。';
+  }
+  res.style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = '✦ 生成运营方案';
+}
+
+</script><style data-typed-js-cursor-css="true">
+        .typed-cursor{
+          opacity: 1;
+        }
+        .typed-cursor.typed-cursor--blink{
+          animation: typedjsBlink 0.7s infinite;
+          -webkit-animation: typedjsBlink 0.7s infinite;
+                  animation: typedjsBlink 0.7s infinite;
+        }
+        @keyframes typedjsBlink{
+          50% { opacity: 0.0; }
+        }
+        @-webkit-keyframes typedjsBlink{
+          0% { opacity: 1; }
+          50% { opacity: 0.0; }
+          100% { opacity: 1; }
+        }
+      </style>
+
+</body></html>
